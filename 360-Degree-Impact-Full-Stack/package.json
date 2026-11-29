@@ -1,0 +1,15 @@
+{
+  "name": "360-degree-impact-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=impact/.env impact/server.mjs",
+    "build": "node --check impact/server.mjs",
+    "check": "npm --prefix impact run check",
+    "admin:hash": "npm --prefix impact run admin:hash"
+  }
+}

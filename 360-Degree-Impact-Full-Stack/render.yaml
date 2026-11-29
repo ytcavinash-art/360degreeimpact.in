@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: impact-360
+    env: node
+    plan: starter
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: impact-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PUBLIC_ORIGIN
+        value: https://360degreeimpact.in
+      - key: DATA_FILE
+        value: /var/data/impact.sqlite
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

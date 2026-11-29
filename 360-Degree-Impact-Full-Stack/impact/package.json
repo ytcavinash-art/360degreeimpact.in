@@ -1,0 +1,17 @@
+{
+  "name": "360-degree-impact",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "build": "node --check server.mjs",
+    "build:vercel": "node build-vercel.mjs",
+    "build:netlify": "node build-netlify.mjs",
+    "check": "node --check server.mjs && node --check chat.mjs && node --check mail.mjs && node --check redirects.mjs && node --check vercel.mjs && node --check build-netlify.mjs && node --check build-vercel.mjs && node --check password.mjs",
+    "admin:hash": "node password.mjs"
+  }
+}
