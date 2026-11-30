@@ -68,6 +68,7 @@ const assets = new Map([
   ['/assets/chat-faq.json',['assets/chat-faq.json','application/json']],
   ['/robots.txt',['robots.txt','text/plain']]
 ]);
+const staticFiles = new Map();
 const siteOrigin = 'https://360degreeimpact.in';
 const pages = new Map([
   ['/', ['home', 'Business Messaging, WhatsApp API & Cloud Telephony', '360° Impact helps businesses send SMS, WhatsApp and email campaigns, automate customer conversations, and manage calls with IVR and cloud telephony.']],
@@ -275,8 +276,13 @@ async function route(req, res) {
     if (path === '/assets/chat-faq.json') rateLimit(req, 'public-data', 45);
     if (path.startsWith('/assets/logo-')) rateLimit(req, 'public-images', 180);
     const [file, mime] = assets.get(path);
-    const contents = readFileSync(new URL('./public/' + file, import.meta.url));
-    res.writeHead(200, {'Content-Type':mime + (mime.startsWith('image/') ? '' : '; charset=utf-8'),'Content-Length':contents.length,'Cache-Control':mime === 'text/html' ? 'no-store' : 'no-cache'});
+    const isHtml = mime === 'text/html';
+    let contents = staticFiles.get(path);
+    if (!contents) {
+      contents = readFileSync(new URL('./public/' + file, import.meta.url));
+      if (!isHtml) staticFiles.set(path, contents);
+    }
+    res.writeHead(200, {'Content-Type':mime + (mime.startsWith('image/') ? '' : '; charset=utf-8'),'Content-Length':contents.length,'Cache-Control':isHtml ? 'no-store' : 'public, max-age=300'});
     return res.end(method === 'HEAD' ? undefined : contents);
   }
   if (['POST','PATCH'].includes(method)) {
