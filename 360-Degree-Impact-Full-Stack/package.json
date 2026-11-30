@@ -1,0 +1,17 @@
+{
+  "name": "360-degree-impact-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=impact/.env impact/server.mjs",
+    "build": "node --check impact/server.mjs && node impact/build-vercel.mjs",
+    "build:vercel": "node impact/build-vercel.mjs",
+    "build:netlify": "npm --prefix impact run build:netlify",
+    "check": "node --check vercel.mjs && npm --prefix impact run check",
+    "admin:hash": "npm --prefix impact run admin:hash"
+  }
+}
